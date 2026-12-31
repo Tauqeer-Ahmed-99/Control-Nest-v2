@@ -17,8 +17,29 @@ The `ota` branch API origin is `https://control-nest-v2-git-ota-tauqeerahmed99s-
 - `/guide` covers using the shared service: Raspberry Pi installation, the
   relay connection reference, app pairing, devices, schedules, and updates.
   Customers use the shared API and Cloudflare tunnels managed by NMT Solutions.
+- `/privacy` says what the service stores about people. Change it together with
+  the code: a new field, provider or retention period belongs there too.
 - `/dashboard` provides house creation, multiple controllers per house, one-time API keys, replacement/revocation, and pairing instructions. Website account actions redirect through Clerk and return here after registration or sign-in.
 - App store downloads are not advertised until published destinations exist.
+
+### When somebody wants their data deleted
+
+The privacy policy promises it within one month. The database only knows people
+by their Clerk user ID, their name and email address are at Clerk.
+
+1. Remove the houses that nobody else is a member of, as described under
+   `/dashboard`. Ask first if a controller still runs there.
+2. Delete what the database has about the person:
+
+   ```sql
+   delete from house_members where "userId" = 'user_…';
+   delete from observability_logs
+     where "userId" = 'user_…'
+        or "input"::text like '%user_…%'
+        or "output"::text like '%user_…%';
+   ```
+
+3. Delete the user in the Clerk dashboard.
 
 ## Development
 
