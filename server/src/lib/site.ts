@@ -5,7 +5,7 @@ export const company = {
   legalName: "NMT Solutions (OPC) Private Limited",
   kind: "(One Person Company)",
   address:
-    "601, Uzair Tower CHS, Valipeer Road, Kalyan, Maharashtra 421301, India",
+    "Flat No 101, Ruchera Apt, Ambedkar Road, Kalyan, Thane, Maharashtra 421301, India",
   cin: "U47912MH2025OPC438916",
   phone: "+91 86918 61145",
   email: "wafa.khan@nmtsolutions.in",
