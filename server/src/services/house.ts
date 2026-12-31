@@ -4,6 +4,7 @@ import { authorizeHouse } from "./auth-house";
 import { APIError } from "@/models/api";
 import { clerk } from "./auth";
 import { and, eq } from "drizzle-orm";
+import z from "zod";
 
 export const getHouse = async (
   {
@@ -43,11 +44,11 @@ export const searchHouseUsers = async (
 ) => {
   await authorizeHouse({ houseId, userId, checkAdmin: true });
 
-  const searchQuery = query.trim();
+  const { data: emailAddress } = z.email().safeParse(query.trim().toLowerCase());
 
-  if (!searchQuery) {
+  if (!emailAddress) {
     throw new APIError({
-      message: "A search query is required.",
+      message: "Enter the person's full email address.",
       statusCode: 400,
     });
   }
@@ -57,20 +58,28 @@ export const searchHouseUsers = async (
       where: { houseId },
       columns: { userId: true },
     }),
-    clerk.users.getUserList({ query: searchQuery, limit: 20 }),
+    clerk.users.getUserList({ emailAddress: [emailAddress], limit: 100 }),
   ]);
 
   const memberIds = new Set(members.map((member) => member.userId));
 
-  return users.data.map((user) => ({
-    id: user.id,
-    fullName: user.fullName,
-    firstName: user.firstName,
-    lastName: user.lastName,
-    username: user.username,
-    emailAddress: user.primaryEmailAddress?.emailAddress ?? null,
-    isMember: memberIds.has(user.id),
-  }));
+  // Clerk also returns people whose address only contains this one. Only the
+  // whole address counts, so that nobody can look through other people.
+  return users.data
+    .filter((user) =>
+      user.emailAddresses.some(
+        (address) => address.emailAddress.toLowerCase() === emailAddress,
+      ),
+    )
+    .map((user) => ({
+      id: user.id,
+      fullName: user.fullName,
+      firstName: user.firstName,
+      lastName: user.lastName,
+      username: user.username,
+      emailAddress,
+      isMember: memberIds.has(user.id),
+    }));
 };
 
 export const getHouseMembers = async (

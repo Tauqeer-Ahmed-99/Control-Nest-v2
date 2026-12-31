@@ -37,7 +37,7 @@ const kept = [
   [
     "Each request of your app and your controller: when it came, what it asked, what we answered, the IP address, the place that roughly belongs to it, and the kind of device",
     "To find errors, and to show you your own under Settings > Request history",
-    "Until you ask us to delete it",
+    "One year. Then we delete it",
   ],
   [
     "The name of each controller, its version, the address of its tunnel and a fingerprint of its key",
@@ -141,8 +141,8 @@ export default function Privacy() {
               came from.
             </p>
             <p>
-              Whoever has a house can look for you by your name or your email
-              address, to add you to it. They then see both.
+              Whoever has a house can add you to it when they know your whole
+              email address. They then see your name.
             </p>
           </section>
           <section id="phone-and-controller">

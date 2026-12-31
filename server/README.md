@@ -129,7 +129,9 @@ records in `observability_logs`; the controller also appends local JSONL records
 under its persistent `stores` directory. `Authorization`, cookies, passwords,
 tokens, credentials, and API keys are redacted before storage. Signed-in users
 can inspect traces for their own requests and controllers in **Settings →
-Request history** in the mobile app.
+Request history** in the mobile app. The privacy policy says that these records
+stay for a year. `src/services/request-observability-store.ts` removes older ones
+with about one in 500 requests.
 
 ## Device control attribution
 

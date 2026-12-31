@@ -5,7 +5,9 @@ import {
   useUpdateHouseMember,
 } from "@/hooks/use-house-member-mutations";
 import useHouseMembers from "@/hooks/use-house-members";
-import useSearchHouseUsers from "@/hooks/use-search-house-users";
+import useSearchHouseUsers, {
+  isEmailAddress,
+} from "@/hooks/use-search-house-users";
 import useHouse, { useHouseId } from "@/hooks/use-house";
 import {
   HouseMemberProfile,
@@ -285,11 +287,11 @@ const HouseMembers = () => {
                 ADD HOUSE MEMBERS
               </Text>
               <Text style={{ color: theme.colors.grey2, fontSize: 12 }}>
-                Search by name, email, or username.
+                Enter the person&apos;s full email address.
               </Text>
             </View>
             <Input
-              accessibilityLabel="Search users to add to this house"
+              accessibilityLabel="Email address of the person to add to this house"
               autoCapitalize="none"
               autoCorrect={false}
               leftIcon={
@@ -297,8 +299,9 @@ const HouseMembers = () => {
               }
               onChangeText={setSearchText}
               onSubmitEditing={() => setSearchQuery(searchText.trim())}
-              placeholder="Search users"
+              placeholder="name@example.com"
               placeholderTextColor={theme.colors.grey3}
+              keyboardType="email-address"
               returnKeyType="search"
               value={searchText}
               containerStyle={{ paddingHorizontal: 0, paddingBottom: 0 }}
@@ -317,7 +320,7 @@ const HouseMembers = () => {
               }}
             />
 
-            {searchQuery.length > 0 ? (
+            {isEmailAddress(searchQuery) ? (
               <View style={{ gap: 10 }}>
                 <Text
                   style={{
@@ -392,12 +395,9 @@ const HouseMembers = () => {
                   ))
                 ) : (
                   <Text style={{ color: theme.colors.grey2, fontSize: 13 }}>
-                    No users found.
+                    Nobody has an account with this address.
                   </Text>
                 )}
-                <Text style={{ color: theme.colors.grey3, fontSize: 11 }}>
-                  Showing up to 20 matching users.
-                </Text>
               </View>
             ) : null}
           </View>
