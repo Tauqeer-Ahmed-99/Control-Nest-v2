@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Code2, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { repositoryUrl } from "@/lib/site";
+import { company, repositoryUrl } from "@/lib/site";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -129,16 +129,41 @@ export function SiteFooter() {
           <Link href="/#experience">App</Link>
           <Link href="/#autopihub">AutoPiHub</Link>
           <Link href="/guide">Setup guide</Link>
+          <Link href="/privacy">Privacy</Link>
           <a href={repositoryUrl}>
             GitHub <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </nav>
       </div>
+      <address className="footer-company">
+        <p>
+          <strong>{company.legalName}</strong>
+          <br />
+          {company.kind}
+          <br />
+          CIN: {company.cin}
+        </p>
+        <p>
+          Registered office:
+          <br />
+          {company.address}
+        </p>
+        <p>
+          Phone:{" "}
+          <a href={`tel:${company.phone.replaceAll(" ", "")}`}>
+            {company.phone}
+          </a>
+          <br />
+          Email: <a href={`mailto:${company.email}`}>{company.email}</a>
+          <br />
+          Questions and complaints: {company.contact}
+        </p>
+      </address>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Control Nest</span>
         <span className="made-by">
           <Image src="/brand/nmt-logo.svg" alt="" width={24} height={24} />{" "}
-          Built by NMT Solutions OPC Pvt Ltd
+          Built by NMT Solutions
         </span>
       </div>
     </footer>

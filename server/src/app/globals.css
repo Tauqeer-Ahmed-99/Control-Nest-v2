@@ -1269,6 +1269,27 @@
 .footer-top nav > a:hover {
   color: var(--primary);
 }
+.footer-company {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem 2rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-style: normal;
+  line-height: 1.8;
+}
+.footer-company strong {
+  font-weight: 500;
+}
+.footer-company a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer-company a:hover {
+  color: var(--primary);
+}
 .footer-bottom {
   padding-top: 1.5rem;
   border-top: 1px solid var(--border);
@@ -1812,6 +1833,9 @@
     gap: 1rem;
     flex-wrap: wrap;
     padding-top: 0;
+  }
+  .footer-company {
+    grid-template-columns: 1fr;
   }
   .footer-bottom {
     align-items: flex-start;
