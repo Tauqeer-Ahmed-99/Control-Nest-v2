@@ -139,24 +139,21 @@ export function SiteFooter() {
         <p>
           <strong>{company.legalName}</strong>
           <br />
-          {company.kind}
+          {company.address}
           <br />
           CIN: {company.cin}
         </p>
         <p>
-          Registered office:
+          <strong>{company.officer.name}</strong>
           <br />
-          {company.address}
-        </p>
-        <p>
+          Grievance officer, {company.officer.role}
+          <br />
           Phone:{" "}
           <a href={`tel:${company.phone.replaceAll(" ", "")}`}>
             {company.phone}
           </a>
           <br />
           Email: <a href={`mailto:${company.email}`}>{company.email}</a>
-          <br />
-          Questions and complaints: {company.contact}
         </p>
       </address>
       <div className="footer-bottom">
