@@ -51,7 +51,7 @@ export default function Privacy() {
   return (
     <main id="main-content">
       <div className="guide-hero wrap">
-        <span className="eyebrow">Last updated: 31 December 2026</span>
+        <span className="eyebrow">Last updated: 2 January 2027</span>
         <h1>Privacy policy.</h1>
         <p>
           What Control Nest knows about you, who sees it, and how to have it
@@ -195,8 +195,9 @@ export default function Privacy() {
               Write to {email} from the email address of your account. We show
               you what we have about you, correct it, or delete your account
               with everything that belongs to it. You can also take back a yes
-              that you gave us. Our grievance officer, {company.contact}, takes
-              care of it within one month.
+              that you gave us. Our grievance officer,{" "}
+              {company.officer.name}, {company.officer.role}, takes care of it
+              within one month.
             </p>
             <p>
               If the law of your country gives you more rights, you have these
